@@ -2,6 +2,7 @@
 #!desc = 中国联通 App 去广告净化 + 每日多账号自动签到，内置净化开关与签到账号管理面板。由 Tag36 的 Surge 模块适配为 Loon 插件；开关也可在 App 内「我的 → 我的订单旁 → 净化设置」修改，App 内保存优先。
 #!author = Tag36（Loon 适配）
 #!homepage = https://github.com/JuneY520/loon
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/98/31/a9/9831a9c9-10b2-d431-1b4f-4c7fc4044f1f/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg
 #!loon_version = 3.5.1(983)
 #!date = 2026-12-28
 #!tag = 中国联通,去广告,签到
