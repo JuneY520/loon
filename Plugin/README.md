@@ -6,7 +6,7 @@
 
 | App | 插件文件 | Raw 地址 | 来源 / 作者 | 状态 |
 | --- | --- | --- | --- | --- |
-| 中国移动 | `ChinaMobile.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/ChinaMobile.lpx | 奶思 / fmz200 | 已导入并启用 |
+| 中国移动 | `ChinaMobile.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/ChinaMobile.lpx | ccyykk666 / sooyaaabo / MaYIHEI | 已导入并启用，脚本已一并托管 |
 | 中国联通 | `unicom.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/unicom.lpx | Tag36，Loon 适配 | 已导入、启用并实测 |
 | 酷安 | `KuAn.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/KuAn.lpx | 原仓库文件 | 待整理 |
 | 中国联通（旧版） | `10010.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/10010.lpx | 原仓库文件 | 旧版，不要与 `unicom.lpx` 同时启用 |
@@ -15,6 +15,8 @@
 
 脚本与插件放在同一个 `Plugin/` 文件夹，并使用相同前缀命名：
 
+- `ChinaMobile.ads.js`：中国移动首页、搜索、通信、我的、消息、卡券与充值净化脚本
+- `ChinaMobile-cookie.js`：中国移动 Cookie 获取脚本
 - `unicom-ad-clean.js`：中国联通净化脚本
 - `unicom_sign.js`：中国联通签到脚本
 
