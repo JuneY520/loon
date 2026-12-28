@@ -9,6 +9,7 @@
 | 中国移动 | `ChinaMobile.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/ChinaMobile.lpx | ccyykk666 / sooyaaabo / MaYIHEI | 已导入并启用，脚本已一并托管 |
 | 中国联通 | `unicom.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/unicom.lpx | Tag36，Loon 适配 | 已导入、启用并实测 |
 | 火影忍者手游 | `HuoYingRenZhe.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/HuoYingRenZhe.lpx | 自制，情报社抓包 | 情报社签到与阅读奖励，待导入实测 |
+| 鸿星尔克 | `Erke.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/Erke.lpx | Former-Years，修复过期签名 | 已导入启用，待抓取参数实测 |
 | 酷安 | `KuAn.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/KuAn.lpx | 原仓库文件 | 待整理 |
 | 中国联通（旧版） | `10010.lpx` | https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/10010.lpx | 原仓库文件 | 旧版，不要与 `unicom.lpx` 同时启用 |
 
@@ -20,7 +21,8 @@
 - `ChinaMobile-cookie.js`：中国移动 Cookie 获取脚本
 - `unicom-ad-clean.js`：中国联通净化脚本
 - `unicom_sign.js`：中国联通签到脚本
-- `HuoYingRenZhe-sign.js`：火影忍者手游情报社签到与阅读奖励脚本
+- `HuoYingRenZhe-sign.js`
+- `Erke-sign.js`：火影忍者手游情报社签到与阅读奖励脚本
 
 ## 命名与维护约定
 
