@@ -5,7 +5,7 @@
  * 凭证只保存在 Loon 本地持久化存储，不写入 GitHub。
  */
 const STORE_KEY = "HuoYingRenZhe_QingBaoShe_Credential_v1";
-const ENDPOINT = "https://ulinkact.game.qq.com/app/7335/1824be56cbeb29e7/index.php?route=Index%2FtaskLotteryNow&iActId=8265&sAppId=ULINK-AKKJ-784060&game=hyrz&e_code=0";
+const ENDPOINT = "https://ulinkact.game.qq.com/app/7335/1824be56cbeb29e7/index.php?route=Index/taskLotteryNow&iActId=8265&sAppId=ULINK-AKKJ-784060&game=hyrz&e_code=0";
 const args = (typeof $argument === "object" && $argument) ? $argument : {};
 const enableSign = args.EnableSign !== false;
 const enableReadArticle = args.EnableReadArticle !== false;

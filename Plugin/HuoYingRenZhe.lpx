@@ -16,7 +16,7 @@ SignCapture = switch,true,type=boolean,tag=抓取签到凭证,desc=打开情报�
 
 [Script]
 # 打开情报社福利页或手动领取时刷新凭证
-request if ${url} ~= /^https:\/\/ulinkact\.game\.qq\.com\/app\/7335\/1824be56cbeb29e7\/index\.php\?route=(Welfare%2FgetTodayActInfo|Index%2FtaskLotteryNow)(&|$)/ then script("https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/HuoYingRenZhe-sign.js", {${EnableSign}, ${EnableReadArticle}, ${SignCapture}}) with tag="火影情报社凭证", requires_body=true, timeout=15
+request if ${url} ~= /^https:\/\/ulinkact\.game\.qq\.com\/app\/7335\/1824be56cbeb29e7\/index\.php\?route=(Welfare\/getTodayActInfo|Index\/taskLotteryNow)(&|$)/ then script("https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/HuoYingRenZhe-sign.js", {${EnableSign}, ${EnableReadArticle}, ${SignCapture}}) with tag="火影情报社凭证", requires_body=true, timeout=15
 # 每天 08:20 自动签到
 cron "20 8 * * *" then script("https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/HuoYingRenZhe-sign.js", {${EnableSign}, ${EnableReadArticle}, ${SignCapture}}) with tag="火影情报社自动签到", timeout=60
 
