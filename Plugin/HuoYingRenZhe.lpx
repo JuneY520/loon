@@ -1,0 +1,24 @@
+#!name = 火影忍者手游 · 情报社签到
+#!desc = 每天 08:20 自动领取情报社签到与阅读奖励。首次使用请打开一次情报社福利页抓取凭证；凭证只保存在 Loon 本地，不会上传 GitHub。凭证失效时重新打开情报社即可刷新。
+#!author = JuneY520
+#!homepage = https://github.com/JuneY520/loon
+#!icon = https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f2/da/84/f2da845c-6a58-a983-28fa-4b3501f58380/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+#!raw-url = https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/HuoYingRenZhe.lpx
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-29
+#!tag = 火影忍者,情报社,签到
+#!type = normal
+
+[Argument]
+EnableSign = switch,true,type=boolean,tag=每日自动签到,desc=每天 08:20 领取情报社签到奖励
+EnableReadArticle = switch,true,type=boolean,tag=阅读奖励,desc=签到后同时领取阅读文章奖励
+SignCapture = switch,true,type=boolean,tag=抓取签到凭证,desc=打开情报社福利页时刷新本地凭证，抓完可关闭
+
+[Script]
+# 打开情报社福利页或手动领取时刷新凭证
+request if ${url} ~= /^https:\/\/ulinkact\.game\.qq\.com\/app\/7335\/1824be56cbeb29e7\/index\.php\?route=(Welfare%2FgetTodayActInfo|Index%2FtaskLotteryNow)(&|$)/ then script("https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/HuoYingRenZhe-sign.js", {${EnableSign}, ${EnableReadArticle}, ${SignCapture}}) with tag="火影情报社凭证", requires_body=true, timeout=15
+# 每天 08:20 自动签到
+cron "20 8 * * *" then script("https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/HuoYingRenZhe-sign.js", {${EnableSign}, ${EnableReadArticle}, ${SignCapture}}) with tag="火影情报社自动签到", timeout=60
+
+[Mitm]
+hostname = ulinkact.game.qq.com

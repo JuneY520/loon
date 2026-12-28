@@ -1,0 +1,130 @@
+/*
+ * 火影忍者手游 · 情报社签到
+ * 抓包确认：POST ulinkact.game.qq.com/app/7335/1824be56cbeb29e7/index.php
+ * route=Index/taskLotteryNow，index=sign / readArticle
+ * 凭证只保存在 Loon 本地持久化存储，不写入 GitHub。
+ */
+const STORE_KEY = "HuoYingRenZhe_QingBaoShe_Credential_v1";
+const ENDPOINT = "https://ulinkact.game.qq.com/app/7335/1824be56cbeb29e7/index.php?route=Index%2FtaskLotteryNow&iActId=8265&sAppId=ULINK-AKKJ-784060&game=hyrz&e_code=0";
+const args = (typeof $argument === "object" && $argument) ? $argument : {};
+const enableSign = args.EnableSign !== false;
+const enableReadArticle = args.EnableReadArticle !== false;
+const signCapture = args.SignCapture !== false;
+
+function header(headers, name) {
+  if (!headers) return "";
+  const target = name.toLowerCase();
+  for (const key of Object.keys(headers)) {
+    if (key.toLowerCase() === target) return headers[key] || "";
+  }
+  return "";
+}
+
+function parseForm(body) {
+  const out = {};
+  String(body || "").split("&").forEach(pair => {
+    if (!pair) return;
+    const i = pair.indexOf("=");
+    const k = i >= 0 ? pair.slice(0, i) : pair;
+    const v = i >= 0 ? pair.slice(i + 1) : "";
+    try { out[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, " ")); }
+    catch (_) { out[k] = v; }
+  });
+  return out;
+}
+
+function formEncode(obj) {
+  return Object.keys(obj).map(k => encodeURIComponent(k) + "=" + encodeURIComponent(obj[k])).join("&");
+}
+
+function notify(subtitle, content) {
+  $notification.post("火影忍者 · 情报社签到", subtitle, content);
+}
+
+function capture() {
+  if (!signCapture) return $done({});
+  const form = parseForm($request.body);
+  const cookie = header($request.headers, "Cookie");
+  if (!cookie || !form.g_tk || !form.roleId) return $done({});
+
+  const credential = {
+    cookie,
+    g_tk: form.g_tk,
+    area: form.area || "2",
+    platId: form.platId || "1",
+    partition: form.partition || "",
+    roleId: form.roleId,
+    userAgent: header($request.headers, "User-Agent"),
+    referer: header($request.headers, "Referer"),
+    hostSign: header($request.headers, "x-wechat-hostsign"),
+    capturedAt: Date.now()
+  };
+
+  let old = null;
+  try { old = JSON.parse($persistentStore.read(STORE_KEY) || "null"); } catch (_) {}
+  const changed = !old || old.cookie !== credential.cookie || old.g_tk !== credential.g_tk || old.roleId !== credential.roleId;
+  $persistentStore.write(JSON.stringify(credential), STORE_KEY);
+  if (changed) notify("凭证已保存", "每天 08:20 自动领取情报社签到与阅读奖励。");
+  $done({});
+}
+
+function claim(credential, index) {
+  return new Promise(resolve => {
+    const headers = {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Accept": "*/*",
+      "Accept-Language": "zh-CN,zh-Hans;q=0.9",
+      "Cookie": credential.cookie,
+      "User-Agent": credential.userAgent || "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.57(0x18003921) NetType/4G Language/zh_CN",
+      "Referer": credential.referer || "https://servicewechat.com/wxc47b57c32a7fe64b/246/page-frame.html"
+    };
+    if (credential.hostSign) headers["x-wechat-hostsign"] = credential.hostSign;
+
+    $httpClient.post({
+      url: ENDPOINT,
+      headers,
+      body: formEncode({
+        index,
+        area: credential.area,
+        platId: credential.platId,
+        partition: credential.partition,
+        roleId: credential.roleId,
+        iActId: "8265",
+        sAppId: "ULINK-AKKJ-784060",
+        g_tk: credential.g_tk
+      }),
+      timeout: 20000
+    }, (error, response, data) => {
+      if (error) return resolve({ index, ok: false, message: String(error) });
+      let json = null;
+      try { json = JSON.parse(data || "{}"); } catch (_) {}
+      const message = json && (json.sMsg || json.msg) ? (json.sMsg || json.msg) : ("HTTP " + (response && response.status));
+      resolve({ index, ok: !!json && Number(json.iRet) === 0, message });
+    });
+  });
+}
+
+async function run() {
+  if (!enableSign && !enableReadArticle) return $done({});
+  let credential = null;
+  try { credential = JSON.parse($persistentStore.read(STORE_KEY) || "null"); } catch (_) {}
+  if (!credential || !credential.cookie || !credential.g_tk || !credential.roleId) {
+    notify("还没有凭证", "请打开一次火影忍者情报社福利页，让插件抓取签到凭证。");
+    return $done({});
+  }
+
+  const tasks = [];
+  if (enableSign) tasks.push("sign");
+  if (enableReadArticle) tasks.push("readArticle");
+  const results = [];
+  for (const task of tasks) results.push(await claim(credential, task));
+
+  const label = { sign: "签到", readArticle: "阅读奖励" };
+  const lines = results.map(r => label[r.index] + "：" + r.message);
+  const allOk = results.every(r => r.ok);
+  notify(allOk ? "领取完成" : "领取结果", lines.join("\n"));
+  $done({});
+}
+
+if (typeof $request !== "undefined" && $request && $request.url) capture();
+else run();
