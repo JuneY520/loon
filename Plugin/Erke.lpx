@@ -9,7 +9,7 @@
 #!type = normal
 
 [Argument]
-SignCapture = switch,false,type=boolean,tag=抓取签到凭证,desc=默认关闭减少主机名消耗；首次使用或凭证失效时打开，打开鸿星尔克小程序抓取后关闭
+SignCapture = switch,false,type=boolean,tag=抓取签到Cookie,desc=默认关闭减少主机名消耗；首次使用或Cookie失效时打开，打开鸿星尔克小程序抓取后关闭
 
 [Script]
 request if ${SignCapture} == true && ${url} ~= /^https:\/\/hope\.demogic\.com\/gic-wx-app\/get-member-asset\.json/i then script("https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/Erke-sign.js") with tag="鸿星尔克Cookie", requires_body=true

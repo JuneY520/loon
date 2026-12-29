@@ -2,7 +2,7 @@
  * 火影忍者手游 · 情报社签到
  * 抓包确认：POST ulinkact.game.qq.com/app/7335/1824be56cbeb29e7/index.php
  * route=Index/taskLotteryNow，index=sign / readArticle
- * 凭证只保存在 Loon 本地持久化存储，不写入 GitHub。
+ * Cookie只保存在 Loon 本地持久化存储，不写入 GitHub。
  */
 const STORE_KEY = "HuoYingRenZhe_QingBaoShe_Credential_v1";
 const BASE = "https://ulinkact.game.qq.com/app/7335/1824be56cbeb29e7/index.php";
@@ -65,7 +65,7 @@ function capture() {
   try { old = JSON.parse($persistentStore.read(STORE_KEY) || "null"); } catch (_) {}
   const changed = !old || old.cookie !== credential.cookie || old.g_tk !== credential.g_tk || old.roleId !== credential.roleId;
   $persistentStore.write(JSON.stringify(credential), STORE_KEY);
-  if (changed) notify("凭证已保存", "每天 08:20 自动领取情报社签到与阅读奖励。");
+  if (changed) notify("Cookie已保存", "每天 08:20 自动领取情报社签到与阅读奖励。");
   $done({});
 }
 
@@ -109,7 +109,7 @@ async function run() {
   let credential = null;
   try { credential = JSON.parse($persistentStore.read(STORE_KEY) || "null"); } catch (_) {}
   if (!credential || !credential.cookie || !credential.g_tk || !credential.roleId) {
-    notify("还没有凭证", "请打开一次火影忍者情报社福利页，让插件抓取签到凭证。");
+    notify("还没有Cookie", "请打开一次火影忍者情报社福利页，让插件抓取签到Cookie。");
     return $done({});
   }
 
