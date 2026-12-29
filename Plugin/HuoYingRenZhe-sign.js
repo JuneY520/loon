@@ -113,23 +113,50 @@ async function run() {
     return $done({});
   }
 
-  // 先模拟打开福利页：init + 查询任务，让“今日签到”等到访类任务先记为完成，再领取。
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const DELAY = 1500; // 每做一个任务延迟等待，避免请求太密
+  // 1) 模拟打开福利页并逐个上报到访类任务完成
   await request(credential, "Index/init", {});
+  const visitTasks = ["sign", "dynamicArticle", "goldHelper", "scrollRecord", "actCalendar", "wallpaper", "ninja", "guestInfo", "readArticle"];
+  for (const idx of visitTasks) {
+    await request(credential, "Index/taskDone", { index: idx });
+    await wait(DELAY);
+  }
+  // 2) 点赞 3 次：取推荐帖子逐个点赞
+  const rec = await request(credential, "UgcNext/homePageRecommendArticleInfo", { page: "1", nextTagOffset: "0" });
+  let ids = [];
+  try {
+    const list = rec.json.jData.recommendInfo || [];
+    list.forEach(it => { (it.articleIds || []).forEach(id => ids.push(id)); });
+  } catch (_) {}
+  for (const id of ids.slice(0, 3)) {
+    await request(credential, "User/doLike", { contentId: id, op: "1", contentType: "ugc_article" });
+    await wait(DELAY);
+  }
+  if (ids.length) { await request(credential, "Ugc/articleDetail", { contentId: ids[0], qOrderBy: "order" }); await wait(DELAY); }
+  // 3) 查任务列表，领取所有已完成可领的活跃任务
   const info = await request(credential, "Welfare/getTodayActInfo", {});
   const list = (info.json && info.json.jData && info.json.jData.integralTaskList) || [];
   let tasks = list.filter(t => t.leftQual > 0 && t.curDone >= t.target && t.index !== "phone")
                   .map(t => ({ index: t.index, name: t.name }));
   if (!enableSign) tasks = tasks.filter(t => t.index !== "sign");
   if (!enableReadArticle) tasks = tasks.filter(t => t.index !== "readArticle");
-  if (!tasks.length) { // 兜底：任务列表拿不到时按原方式试
-    if (enableSign) tasks.push({ index: "sign", name: "签到" });
-    if (enableReadArticle) tasks.push({ index: "readArticle", name: "阅读奖励" });
-  }
   const results = [];
   for (const task of tasks) {
     const r = await request(credential, "Index/taskLotteryNow", { index: task.index });
     results.push({ name: task.name, ok: r.ok, message: r.message });
+    await wait(DELAY);
   }
+  // 4) 领取活跃度宝箱（40/60/100 档）
+  const info2 = await request(credential, "Welfare/getTodayActInfo", {});
+  const jd = (info2.json && info2.json.jData) || {};
+  const chests = (jd.task || []).filter(t => t.leftQual > 0 && jd.actIntegral >= t.target);
+  for (const c of chests) {
+    const r = await request(credential, "Welfare/getTodayActGiftNow", { index: String(c.index) });
+    results.push({ name: "宝箱" + c.target + "档(" + c.name + ")", ok: r.ok, message: r.message });
+    await wait(DELAY);
+  }
+  if (!results.length) results.push({ name: "活跃任务", ok: true, message: "暂无可领取（可能已全部领完）" });
   const lines = results.map(r => r.name + "：" + r.message);
   const allOk = results.every(r => r.ok);
   notify(allOk ? "领取完成" : "领取结果", lines.join("\n"));
