@@ -5,7 +5,8 @@
  * 凭证只保存在 Loon 本地持久化存储，不写入 GitHub。
  */
 const STORE_KEY = "HuoYingRenZhe_QingBaoShe_Credential_v1";
-const ENDPOINT = "https://ulinkact.game.qq.com/app/7335/1824be56cbeb29e7/index.php?route=Index/taskLotteryNow&iActId=8265&sAppId=ULINK-AKKJ-784060&game=hyrz&e_code=0";
+const BASE = "https://ulinkact.game.qq.com/app/7335/1824be56cbeb29e7/index.php";
+function endpoint(route){return BASE+"?route="+route+"&iActId=8265&sAppId=ULINK-AKKJ-784060&game=hyrz&eas_url=http%3A%2F%2Fwechatmini.qq.com%2F-%2F-%2F&eas_refer=http%3A%2F%2Fwechatmini.qq.com%2F-%2F-%2F&e_code=0";}
 const args = (typeof $argument === "object" && $argument) ? $argument : {};
 const enableSign = args.EnableSign !== false;
 const enableReadArticle = args.EnableReadArticle !== false;
@@ -68,7 +69,7 @@ function capture() {
   $done({});
 }
 
-function claim(credential, index) {
+function request(credential, route, extra) {
   return new Promise(resolve => {
     const headers = {
       "Content-Type": "application/x-www-form-urlencoded",
@@ -81,10 +82,9 @@ function claim(credential, index) {
     if (credential.hostSign) headers["x-wechat-hostsign"] = credential.hostSign;
 
     $httpClient.post({
-      url: ENDPOINT,
+      url: endpoint(route),
       headers,
-      body: formEncode({
-        index,
+      body: formEncode(Object.assign({}, extra || {}, {
         area: credential.area,
         platId: credential.platId,
         partition: credential.partition,
@@ -92,14 +92,14 @@ function claim(credential, index) {
         iActId: "8265",
         sAppId: "ULINK-AKKJ-784060",
         g_tk: credential.g_tk
-      }),
+      })),
       timeout: 20000
     }, (error, response, data) => {
-      if (error) return resolve({ index, ok: false, message: String(error) });
+      if (error) return resolve({ ok: false, message: String(error), json: null });
       let json = null;
       try { json = JSON.parse(data || "{}"); } catch (_) {}
       const message = json && (json.sMsg || json.msg) ? (json.sMsg || json.msg) : ("HTTP " + (response && response.status));
-      resolve({ index, ok: !!json && Number(json.iRet) === 0, message });
+      resolve({ ok: !!json && Number(json.iRet) === 0, message, json });
     });
   });
 }
@@ -113,14 +113,24 @@ async function run() {
     return $done({});
   }
 
-  const tasks = [];
-  if (enableSign) tasks.push("sign");
-  if (enableReadArticle) tasks.push("readArticle");
+  // 先模拟打开福利页：init + 查询任务，让“今日签到”等到访类任务先记为完成，再领取。
+  await request(credential, "Index/init", {});
+  const info = await request(credential, "Welfare/getTodayActInfo", {});
+  const list = (info.json && info.json.jData && info.json.jData.integralTaskList) || [];
+  let tasks = list.filter(t => t.leftQual > 0 && t.curDone >= t.target && t.index !== "phone")
+                  .map(t => ({ index: t.index, name: t.name }));
+  if (!enableSign) tasks = tasks.filter(t => t.index !== "sign");
+  if (!enableReadArticle) tasks = tasks.filter(t => t.index !== "readArticle");
+  if (!tasks.length) { // 兜底：任务列表拿不到时按原方式试
+    if (enableSign) tasks.push({ index: "sign", name: "签到" });
+    if (enableReadArticle) tasks.push({ index: "readArticle", name: "阅读奖励" });
+  }
   const results = [];
-  for (const task of tasks) results.push(await claim(credential, task));
-
-  const label = { sign: "签到", readArticle: "阅读奖励" };
-  const lines = results.map(r => label[r.index] + "：" + r.message);
+  for (const task of tasks) {
+    const r = await request(credential, "Index/taskLotteryNow", { index: task.index });
+    results.push({ name: task.name, ok: r.ok, message: r.message });
+  }
+  const lines = results.map(r => r.name + "：" + r.message);
   const allOk = results.every(r => r.ok);
   notify(allOk ? "领取完成" : "领取结果", lines.join("\n"));
   $done({});
