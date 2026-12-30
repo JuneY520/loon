@@ -2,7 +2,7 @@
 #!desc = 鸿星尔克小程序每日签到。2026-12-29 修复：每次运行重新计算 timestamp/random/transId/sign，不再复用抓包时的过期签名，解决次日失效。首次使用打开抓取开关后进鸿星尔克小程序抓取一次 Cookie，抓完关闭。
 #!author = Former-Years（修复适配）
 #!homepage = https://github.com/JuneY520/loon
-#!icon = https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/Erke.png
+#!icon = https://raw.githubusercontent.com/JuneY520/iconss/main/img/erke.png
 #!raw-url = https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/Erke.lpx
 #!loon_version = 3.5.1(983)
 #!date = 2026-12-30
