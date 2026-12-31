@@ -104,6 +104,35 @@ function request(credential, route, extra) {
   });
 }
 
+function amsRequest(credential, flowId) {
+  // 福利站「每日签到」走腾讯 AMS：活动 576370，状态流程 1083547，签到流程 1083576
+  const m = String(credential.cookie || "").match(/(?:^|;\s*)openid=([^;]+)/);
+  const openId = credential.openId || (m ? decodeURIComponent(m[1]) : "");
+  return new Promise(resolve => {
+    const headers = {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Accept": "*/*",
+      "Accept-Language": "zh-CN,zh-Hans;q=0.9",
+      "Cookie": credential.cookie,
+      "User-Agent": credential.userAgent || "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.57(0x18003921) NetType/4G Language/zh_CN",
+      "Referer": credential.referer || "https://servicewechat.com/wxc47b57c32a7fe64b/246/page-frame.html"
+    };
+    if (credential.hostSign) headers["x-wechat-hostsign"] = credential.hostSign;
+    $httpClient.post({
+      url: "https://x8m8.ams.game.qq.com/ams/ame/amesvr?ameVersion=0.3&sServiceType=hyrz&iActivityId=576370&game=hyrz&eas_url=http%3A%2F%2Fwechatmini.qq.com%2F-%2F-%2F&eas_refer=http%3A%2F%2Fwechatmini.qq.com%2F-%2F-%2F&e_code=0",
+      headers,
+      body: formEncode({ iActivityId: "576370", iFlowId: flowId, g_tk: credential.g_tk, sOpenid: openId, openId }),
+      timeout: 20000
+    }, (error, response, data) => {
+      if (error) return resolve({ ok: false, message: String(error), json: null });
+      let json = null;
+      try { json = JSON.parse(data || "{}"); } catch (_) {}
+      const jd = json && json.modRet && json.modRet.jData;
+      resolve({ ok: !!(jd && String(jd.iRet) === "0"), message: (jd && jd.sMsg) || ("HTTP " + (response && response.status)), json, jData: jd || {} });
+    });
+  });
+}
+
 async function run() {
   if (!enableSign && !enableReadArticle) return $done({});
   let credential = null;
@@ -115,6 +144,20 @@ async function run() {
 
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const DELAY = 1500; // 每做一个任务延迟等待，避免请求太密
+  const dailyResults = [];
+  // 0) 福利站每日签到（AMS）：先查状态，未签才签
+  if (enableSign) {
+    const st = await amsRequest(credential, "1083547");
+    await wait(DELAY);
+    if (String(st.jData.openid_jf_everyDay) === "1") {
+      dailyResults.push({ name: "每日签到", ok: true, message: "今日已签到" });
+    } else {
+      const r = await amsRequest(credential, "1083576");
+      const gifts = r.jData.gift_list && r.jData.gift_list.sPackageName;
+      dailyResults.push({ name: "每日签到", ok: r.ok, message: r.ok ? ("签到成功" + (gifts ? "：" + gifts : "")) : r.message });
+      await wait(DELAY);
+    }
+  }
   // 1) 模拟打开福利页并逐个上报到访类任务完成
   await request(credential, "Index/init", {});
   const visitTasks = ["sign", "dynamicArticle", "goldHelper", "scrollRecord", "actCalendar", "wallpaper", "ninja", "guestInfo", "readArticle"];
@@ -157,8 +200,9 @@ async function run() {
     await wait(DELAY);
   }
   if (!results.length) results.push({ name: "活跃任务", ok: true, message: "暂无可领取（可能已全部领完）" });
-  const lines = results.map(r => r.name + "：" + r.message);
-  const allOk = results.every(r => r.ok);
+  const all = dailyResults.concat(results);
+  const lines = all.map(r => r.name + "：" + r.message);
+  const allOk = all.every(r => r.ok);
   notify(allOk ? "领取完成" : "领取结果", lines.join("\n"));
   $done({});
 }
