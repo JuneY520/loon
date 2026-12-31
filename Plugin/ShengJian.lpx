@@ -1,0 +1,21 @@
+#!name = 声荐小助手签到
+#!desc = 微信小程序声荐小助手每日自动签到领奖励 + 跳过视频领小红花，每次领取前等待 35 秒。首次使用打开抓取开关进一次小程序抓 Cookie，抓完关闭。
+#!author = JuneY520
+#!homepage = https://github.com/JuneY520/loon
+#!icon = https://raw.githubusercontent.com/JuneY520/iconss/main/img/shengjian.png
+#!raw-url = https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/ShengJian.lpx
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-31
+#!tag = 声荐小助手,签到,小红花
+#!type = normal
+
+[Argument]
+EnableSign = switch,true,type=boolean,tag=每日自动签到,desc=每天 08:40 自动签到领奖励和小红花
+SignCapture = switch,false,type=boolean,tag=抓取签到Cookie,desc=默认关闭减少主机名消耗；首次使用或Cookie失效时打开，进声荐小助手抓取后关闭
+
+[Script]
+request if ${SignCapture} == true && ${url} ~= /^https:\/\/xcx\.myinyun\.com(?::4438)?\/napi\/wx\/getUserDetail/ then script("https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/ShengJian-sign.js", {${EnableSign}, ${SignCapture}}) with tag="声荐小助手Cookie", timeout=15
+cron "40 8 * * *" then script("https://raw.githubusercontent.com/JuneY520/loon/main/Plugin/ShengJian-sign.js", {${EnableSign}, ${SignCapture}}) with tag="声荐小助手自动签到", timeout=300, enable=${EnableSign}
+
+[Mitm]
+hostname = xcx.myinyun.com
