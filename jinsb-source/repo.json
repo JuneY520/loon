@@ -1,0 +1,17 @@
+{
+ "name": "JuneY520 的 jinsb 插件源",
+ "description": "TrollOpen 风格边缘扇形菜单分屏触发等自制插件",
+ "packages": [
+  {
+   "id": "com.juney520.trollopenfan",
+   "name": "TrollOpen 扇形分屏",
+   "version": "1.0.0",
+   "author": "JuneY520",
+   "description": "边缘悬停条点按唤出扇形菜单，选中应用经 MilkyWay 开浮窗；长按悬停条关闭全部浮窗。需同时开启 jinsb 自带 MilkyWay。",
+   "section": "分屏",
+   "only": "bar",
+   "file": "packages/com.juney520.trollopenfan-1.0.0.json",
+   "sha256": "ffeca58856dc8a37f794a809c02e3de6f25862ff904784510b1e1732f50070b4"
+  }
+ ]
+}
