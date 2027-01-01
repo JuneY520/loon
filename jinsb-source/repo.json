@@ -5,13 +5,13 @@
   {
    "id": "com.juney520.trollopenfan",
    "name": "TrollOpen 扇形分屏",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "author": "JuneY520",
-   "description": "边缘悬停条点按唤出扇形菜单，选中应用经 MilkyWay 开浮窗；长按悬停条关闭全部浮窗。需同时开启 jinsb 自带 MilkyWay。",
+   "description": "边缘悬停条点按唤出扇形菜单，选中应用在自建浮窗中打开（借用其 FBScene 渲染）；长按悬停条关闭全部浮窗。不再依赖 MilkyWay。",
    "section": "分屏",
    "only": "bar",
-   "file": "packages/com.juney520.trollopenfan-1.0.1.json",
-   "sha256": "4f77812b8b4c2b1e72ea020eccfc2b09d073d3a9c00292626afe7603b2af0e6d"
+   "file": "packages/com.juney520.trollopenfan-1.1.0.json",
+   "sha256": "f0d1e636d07c90bdb0da99b3413e867c612f2cc62ef488eef01ab4f0a5b58a81"
   }
  ]
 }
