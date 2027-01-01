@@ -5,13 +5,13 @@
   {
    "id": "com.juney520.trollopenfan",
    "name": "TrollOpen 扇形分屏",
-   "version": "1.4.0",
+   "version": "1.5.0",
    "author": "JuneY520",
-   "description": "正方形分屏按钮点按弹出菜单（自定义/最近使用/全部应用），选中应用在自建浮窗中打开；浮窗可拖动/缩放/气泡/横屏，长按标题栏结束应用，长按按钮关闭全部。",
+   "description": "正方形分屏按钮点按弹出紧凑菜单（自定义/最近使用/全部应用），选中应用在自建浮窗中打开；浮窗可拖动/缩放/气泡/横屏，长按标题栏结束应用，长按按钮关闭全部。",
    "section": "分屏",
    "only": "bar",
-   "file": "packages/com.juney520.trollopenfan-1.4.0.json",
-   "sha256": "4d78bc183ed1946b375e0f6723dc7cf743130ac56c6e9146b9cb6f7e1626f58a"
+   "file": "packages/com.juney520.trollopenfan-1.5.0.json",
+   "sha256": "7251848b1a57221f75861486fef2fa63a9f891467a29b1d0b0c61ad69648283d"
   }
  ]
 }
