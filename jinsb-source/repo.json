@@ -5,13 +5,13 @@
   {
    "id": "com.juney520.trollopenfan",
    "name": "TrollOpen 扇形分屏",
-   "version": "2.3.3",
+   "version": "2.3.4",
    "author": "JuneY520",
    "description": "冷冷分屏式菜单：全屏深色面板，顶部「选择应用·已选数」「直接打开」和关闭 X，保留搜索，4 列分页网格（页码 1/7，左右滑/箭头翻页），图标右上选择圈，点选打勾编号，多选后直接打开多个浮窗。右侧缩小气泡竖排堆叠，下方「添加」按钮再开菜单。浮窗左上红黄绿三点（关闭/缩小/放大缩小），大圆角内容裁剪。触发方式可选正方形按钮/ARC 扇形触发/边缘触发条/悬停条，桌面图标滑动/长按分屏。无标题栏内容全屏，外侧边框拖动移动、点按缩小、左右长按转换横竖屏、上下长按关闭。浮窗内可弹键盘，键盘出现自动上移避让。",
    "section": "分屏",
    "only": "bar",
-   "file": "packages/com.juney520.trollopenfan-2.3.3.json",
-   "sha256": "ca5cdb5300dbf9c02b7bc2e4888acd25d4628c8ffad33afcb4dc941dc22c9d95"
+   "file": "packages/com.juney520.trollopenfan-2.3.4.json",
+   "sha256": "8d8edc4a2b1f0bbe5bc8938f570845298cc19c98960e86bfdd60ecd3445e27c6"
   }
  ]
 }
