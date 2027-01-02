@@ -5,13 +5,13 @@
   {
    "id": "com.juney520.trollopenfan",
    "name": "TrollOpen 扇形分屏",
-   "version": "1.6.1",
+   "version": "1.7.0",
    "author": "JuneY520",
    "description": "正方形分屏按钮点按弹出紧凑菜单（自定义/最近使用/全部应用），选中应用在自建浮窗中打开；浮窗边缘触摸钮弹出缩小/放大/横屏/关闭菜单，缩小成小图标可拖到垃圾桶关闭、长按关闭全部，跟越狱 TrollOpen 一样交互。",
    "section": "分屏",
    "only": "bar",
-   "file": "packages/com.juney520.trollopenfan-1.6.1.json",
-   "sha256": "7dba88c561e77ad69dea8bdd7338f7c0f5e146dac080a33c87f079149c72b6aa"
+   "file": "packages/com.juney520.trollopenfan-1.7.0.json",
+   "sha256": "82d9dda9713fa9730d4bf1900f13e3c14aa32b901c95a873401336c92e63a537"
   }
  ]
 }
