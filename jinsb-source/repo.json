@@ -5,13 +5,13 @@
   {
    "id": "com.juney520.trollopenfan",
    "name": "分屏小窗 · 冷冷基础+边框交互",
-   "version": "2.3.6",
+   "version": "2.3.7",
    "author": "冷冷 / Eilan 定制 · JuneY520 边框交互",
-   "description": "以冷冷分屏（作者 冷冷 / Eilan 定制，基于魅族小窗，MIT）为基础，其余原样：竖条/角落滑动扇形菜单、选择应用多选、迷你窗、红黄绿三点、液态玻璃。横屏游戏改用 SpringBoard scene view 托管完整显示。JuneY520 新增浮窗外侧边框交互：拖动移动、点按缩小、左右长按横竖屏转换、上下长按关闭，边框宽度 6-32pt 可调。注意：勿与冷冷分屏原版/MilkyWay 类同时启用；更新后关掉 jinsb 重开注入。",
+   "description": "以冷冷分屏（作者 冷冷 / Eilan 定制，基于魅族小窗，MIT）为基础，其余原样：竖条/角落滑动扇形菜单、选择应用多选、迷你窗、红黄绿三点、液态玻璃。横屏游戏改用 SpringBoard scene view 托管完整显示。JuneY520 新增浮窗外侧边框交互：拖动移动、点按缩小、双击边框/迷你窗放大到屏幕中间再双击还原、左右长按横竖屏转换、上下长按关闭，边框宽度 6-32pt 可调。注意：勿与冷冷分屏原版/MilkyWay 类同时启用；更新后关掉 jinsb 重开注入。",
    "section": "分屏",
    "only": "bar",
-   "file": "packages/com.juney520.trollopenfan-2.3.6.json",
-   "sha256": "da435c139b9db4802d350aaca17918667eb46e6f43a24349aa47ff71976228bd"
+   "file": "packages/com.juney520.trollopenfan-2.3.7.json",
+   "sha256": "8c9ff88d802ad88d96325262e3acc94d538ee1111905f9be14606ecfa7d87d7f"
   }
  ]
 }
