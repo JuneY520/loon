@@ -5,13 +5,13 @@
   {
    "id": "com.juney520.trollopenfan",
    "name": "TrollOpen 扇形分屏",
-   "version": "2.0.6",
+   "version": "2.0.7",
    "author": "JuneY520",
    "description": "按越狱 TrollOpen 逻辑适配：触发方式可选正方形按钮/边缘触发条/悬停条，桌面图标上滑/下滑或长按菜单「分屏打开」，键盘弹出浮窗自动规避。浮窗方向可自动跟随/锁定竖屏/锁定横屏，边缘菜单可手动旋转浮窗。菜单自定义/最近使用/全部应用，浮窗边缘触摸钮、缩小图标拖垃圾桶关闭、长按关闭全部，图标可自定义。",
    "section": "分屏",
    "only": "bar",
-   "file": "packages/com.juney520.trollopenfan-2.0.6.json",
-   "sha256": "395016e29ecce94b05aa736536b58e0f684a0aa422f8a4608af4aa6471db5d26"
+   "file": "packages/com.juney520.trollopenfan-2.0.7.json",
+   "sha256": "a33dfef4716d30e6bb90dd9a15ad82db3d1925fd376fa87c3c21c9aef0cb3d76"
   }
  ]
 }
